@@ -10,3 +10,5 @@ typing-extensions==4.13.2
 asyncio==3.4.3
 langchain-core==0.3.59
 langchain-community==0.3.24
+langchain-openai==0.3.17
+openai==1.68.2

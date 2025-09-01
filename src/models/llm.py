@@ -1,4 +1,5 @@
 from langchain_deepseek import ChatDeepSeek
+from langchain_openai import ChatOpenAI
 from .prompt import REACT_PROMPT, PLANNER_PROMPT, REPLANNER_PROMPT, get_tools_description
 from langchain_core.prompts import ChatPromptTemplate
 import os
@@ -18,18 +19,34 @@ def load_llm_config():
 def get_llm():
     """获取LLM实例，每次调用都会重新读取配置"""
     config = load_llm_config()
-    deepseek_config = config.get('deepseek', {})
+    current_model = config.get('current_model', 'deepseek')
     
-    # 设置环境变量
-    os.environ["DEEPSEEK_API_KEY"] = deepseek_config.get('api_key', '')
-    
-    # 创建新的LLM实例
-    return ChatDeepSeek(
-        model=deepseek_config.get('model', 'deepseek-chat'),
-        base_url=deepseek_config.get('base_url', 'https://api.deepseek.com'),
-        api_key=deepseek_config.get('api_key', ''),
-        temperature=deepseek_config.get('temperature', 0)
-    )
+    if current_model == 'openai':
+        openai_config = config.get('openai', {})
+        
+        # 设置环境变量
+        os.environ["OPENAI_API_KEY"] = openai_config.get('api_key', '')
+        
+        # 创建OpenAI LLM实例
+        return ChatOpenAI(
+            model=openai_config.get('model', 'gpt-4o'),
+            base_url=openai_config.get('base_url', 'https://api.openai.com/v1'),
+            api_key=openai_config.get('api_key', ''),
+            temperature=openai_config.get('temperature', 0)
+        )
+    else:  # 默认使用deepseek
+        deepseek_config = config.get('deepseek', {})
+        
+        # 设置环境变量
+        os.environ["DEEPSEEK_API_KEY"] = deepseek_config.get('api_key', '')
+        
+        # 创建Deepseek LLM实例
+        return ChatDeepSeek(
+            model=deepseek_config.get('model', 'deepseek-chat'),
+            base_url=deepseek_config.get('base_url', 'https://api.deepseek.com'),
+            api_key=deepseek_config.get('api_key', ''),
+            temperature=deepseek_config.get('temperature', 0)
+        )
 
 def get_prompt(enabled_services):
     """根据启用的服务生成prompt"""

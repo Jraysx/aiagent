@@ -262,8 +262,6 @@ def main():
         """)
         #st.warning("⚠️ 暂时仅支持deepseek")
         #st.markdown("----")
-        st.markdown("<p style='font-size: 14px;'><strong>Author:</strong> YYF, u3621301@connect.hku.hk</p>", unsafe_allow_html=True)
-        st.markdown("<p style='font-size: 14px;'><strong>GitHub:</strong> <a href='https://github.com/Yangyf1125/EasyAgent' target='_blank'>EasyAgent Repository</a></p>", unsafe_allow_html=True)
         st.markdown("----")
         # 使用expander包装MCP服务设置
         with st.expander("🔧 MCP服务设置", expanded=False):
